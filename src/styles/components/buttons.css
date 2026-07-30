@@ -1,0 +1,56 @@
+/* src/styles/components/buttons.css */
+
+/* --- Base Button Reset --- */
+.btn {
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition-smooth), background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* --- Variation 1: Solid Primary (Action) --- */
+.btn-solid {
+  background: var(--brand-primary);
+  border: none;
+  color: var(--color-white);
+}
+
+.btn-solid:hover {
+  background: var(--brand-royal); /* Updated from --color-deep to align with variables */
+}
+
+/* --- Variation 2: Outline (Secondary/View More) --- */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+.btn-outline:hover {
+  background: var(--color-mist);
+}
+
+/* --- Variation 3: CTA (Hero/Footer) --- */
+.btn-cta {
+  background: var(--brand-accent);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  color: var(--color-white);
+  font-size: 16px;
+  padding: 14px 34px;
+}
+
+.btn-cta:hover {
+  background: var(--brand-royal);
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,27 @@
+/* --- Hero Component --- */
+.hero {
+  background: var(--bg-main);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.hero-content {
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.hero-tagline {
+  color: var(--text-main);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+.hero-title {
+  color: var(--text-heading);
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
