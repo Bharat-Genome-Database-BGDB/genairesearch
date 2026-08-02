@@ -3,13 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { supabase } from "@db/supabaseClient";
 import "@styles/header.css";
 
 /**
  * @component Header
- * @description The Master Double-Header Navigation. 
- * Reverted to stable structure with original Plum identity and icon support.
+ * @description The Master Double-Header Navigation for GenAI Research Labs.
  */
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -20,22 +18,11 @@ const Header = () => {
 
   // --- Master Navigation Configuration ---
   const navLinks = [
-    {
-      label: "About Us",
-      to: "#",
-      dropdown: [
-        { label: "Our Story", to: "/about/ourstory" },
-        { label: "Board of Trustees", to: "/about/trustees" },
-        { label: "Partners & Collaborations", to: "/about/partners" },
-        { label: "Financial Transparency", to: "/about/transparency" }
-      ]
-    },
-    {
-      label: "Projects",
-      to: "#",
-      dropdown: [{ label: "Projects & Initiatives", to: "/projects/initiatives" }]
-    },
-    { label: "Contact Us", to: "/contact" },
+    { label: "About Us", to: "/about" },
+    { label: "Software & Pipelines", to: "/software" },
+    { label: "Databases", to: "/databases" },
+    { label: "Academics", to: "/academics" },
+    { label: "Contact Us", to: "/contact" }
   ];
 
   const SSF_ECOSYSTEM = [
@@ -52,7 +39,7 @@ const Header = () => {
 
   return (
     <header className="site-header" ref={menuRef}>
-      {/* 1. Top Bar: Restored Plum Identity */}
+      {/* 1. Top Bar: SSF Ecosystem & Social Links */}
       <div className="top-bar">
         <div className="top-bar-container">
           <div className="top-bar-left">
@@ -88,16 +75,17 @@ const Header = () => {
       <div className="main-nav-container">
         <div className="nav-wrapper">
           <Link href="/" className="header__brand">
-            <img src="/images/global/Logo.png" alt="Sivasakthi Logo" className="brand-logo" />
+            <img src="/images/global/Logo.png" alt="GenAI Research Labs Logo" className="brand-logo" />
             <div className="brand-text">
-              <h1 className="brand-title">Sivasakthi Science Foundation™</h1>
-              <p className="brand-tagline">Advancing Research, Training & Education</p>
+              <h1 className="brand-title">GenAI Research Labs</h1>
+              <p className="brand-tagline">AI + Genomics Research Core</p>
             </div>
           </Link>
 
           <button
             className={`mobile-nav-toggle ${menuOpen ? 'active' : ''}`}
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Toggle Navigation"
           >
             <span className="hamburger-bar"></span>
             <span className="hamburger-bar"></span>
@@ -115,12 +103,18 @@ const Header = () => {
                       </a>
                       <ul className={`dropdown-menu ${openDropdown === index ? 'show' : ''}`}>
                         {link.dropdown.map((sub, subIdx) => (
-                          <li key={subIdx}><Link href={sub.to} className="dropdown-link-item">{sub.label}</Link></li>
+                          <li key={subIdx}>
+                            <Link href={sub.to} className="dropdown-link-item">
+                              {sub.label}
+                            </Link>
+                          </li>
                         ))}
                       </ul>
                     </>
                   ) : (
-                    <Link href={link.to} className={`nav-link-item ${pathname === link.to ? 'active' : ''}`}>{link.label}</Link>
+                    <Link href={link.to} className={`nav-link-item ${pathname === link.to ? 'active' : ''}`}>
+                      {link.label}
+                    </Link>
                   )}
                 </li>
               ))}

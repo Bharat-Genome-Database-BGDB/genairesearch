@@ -1,204 +1,163 @@
-/* --- 1. Core Card Component --- */
+/* src/styles/components/cards.css */
+
+/* --- 1. Base Card Shell --- */
 .card {
-  background: var(--color-white);
-  border: 1px solid var(--bg-border);
-  border-left: 2px solid var(--brand-violet);
-  border-radius: 24px;
-  box-shadow: 0 4px 20px rgba(26, 5, 48, 0.01);
+  background: #ffffff;
+  border: 1px solid var(--slate-border, #e2e8f0);
+  border-radius: var(--border-radius-bento, 12px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 32px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 28px;
+  position: relative;
+  transition: all var(--transition-smooth, 0.2s ease);
 }
 
 .card:hover {
-  border-color: var(--brand-violet);
-  border-left: 4px solid var(--brand-violet);
-  transform: translateY(-4px);
+  border-color: var(--tech-cyan, #38bdf8);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
+  transform: translateY(-3px);
 }
 
+/* --- 2. Structural Content Variants --- */
+.narrative-card,
+.editorial-card {
+  border-left: 4px solid var(--lab-blue, #0284c7);
+}
 
-/* Card Typography Helpers */
-.card-body {
-  color: var(--text-main);
-  flex-grow: 1;
-  font-size: 0.95rem;
+.lead-text {
+  color: var(--slate-dark, #0f172a);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.body-text {
+  color: var(--slate-mid, #334155);
+  font-size: 1rem;
   line-height: 1.7;
 }
 
-.card-subtitle {
-  color: var(--brand-violet);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-}
-
-.card-title {
-  color: var(--ink-primary);
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  margin-bottom: 0.75rem;
-}
-
-/* --- 2. Layout & Feature Modifiers --- */
-.badge {
-  background: #f5f3ff;
-  border-radius: 20px;
-  color: var(--brand-violet);
-  display: inline-block;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  padding: 6px 12px;
-  text-transform: uppercase;
-}
-
-.card-horizontal {
-  flex-direction: column;
-  gap: 24px;
-}
-
-@media (min-width: 768px) {
-  .card-horizontal {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 32px;
-  }
-}
-
-.card-icon,
-.icon-box {
+.icon-wrapper,
+.icon-circle {
   align-items: center;
-  background: #f5f3ff;
-  border-radius: 12px;
-  color: var(--brand-violet);
+  background: var(--cyan-mist, #e0f2fe);
+  border-radius: 10px;
+  color: var(--lab-blue, #0284c7);
   display: flex;
   font-size: 20px;
-  height: 50px;
+  height: 48px;
   justify-content: center;
-  margin-bottom: 20px;
-  width: 50px;
+  margin-bottom: 16px;
+  width: 48px;
 }
 
-.card-list {
-  display: grid;
-  gap: 12px 24px;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  list-style: none;
+.icon-circle {
+  border-radius: 50%;
+  margin: 0 auto 16px;
+}
+
+.link-arrow {
+  align-items: center;
+  color: var(--lab-blue, #0284c7);
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 6px;
   margin-top: 16px;
+  text-decoration: none;
+}
+
+.link-arrow:hover {
+  color: var(--lab-blue-hover, #0369a1);
+}
+
+/* --- 3. Platform & DB Cards --- */
+.card-header-flex {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.platform-desc {
+  color: var(--slate-mid, #334155);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.features-block h4 {
+  color: var(--slate-dark, #0f172a);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.features-block ul {
+  list-style: none;
+  margin-bottom: 24px;
   padding: 0;
 }
 
-.card-list li {
+.features-block li {
   align-items: center;
-  color: var(--text-main);
+  color: var(--slate-mid, #334155);
   display: flex;
   font-size: 0.95rem;
-  gap: 8px;
+  gap: 10px;
+  margin-bottom: 8px;
 }
 
-/* --- 3. Page-Specific Components --- */
-
-/* Contact Page Layout */
-.contact-grid-layout {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 1024px) {
-  .contact-grid-layout {
-    gap: 48px;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.contact-sidebar {
-  background: var(--color-mist);
-  border: none;
-}
-
-/* FAQ Page */
-.faq-card {
-  border-left: 4px solid var(--brand-violet);
-  cursor: default;
-}
-
-.faq-card:hover {
-  box-shadow: 0 10px 30px rgba(26, 5, 48, 0.08);
-  transform: scale(1.25);
-  z-index: 10;
-}
-
-/* Partners Page */
-.card-logo-wrap {
-  align-items: center;
-  background: #f9fafb;
-  border: 1px solid var(--bg-border);
-  border-radius: 12px;
-  display: flex;
-  height: 120px;
-  justify-content: center;
-  margin-bottom: 24px;
-  overflow: hidden;
-  width: 100%;
-}
-
-.card-logo-wrap img {
-  max-height: 70%;
-  max-width: 70%;
-  object-fit: contain;
-}
-
-/* Transparency Page */
-.registry-grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 24px;
-}
-
-.registry-item {
-  background: var(--color-mist);
-  border-left: 3px solid var(--brand-violet);
-  border-radius: 8px;
-  padding: 16px 20px;
-}
-
-/* Trustees Page */
-.initials-box {
-  align-items: center;
-  background: linear-gradient(135deg, #ede9fe 0%, #ddd6fe 100%);
-  border: 3px solid #ffffff;
-  border-radius: 50%;
-  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.15);
-  color: var(--brand-violet);
-  display: flex;
-  font-family: var(--font-serif);
-  font-size: 32px;
+.db-card .db-tag {
+  color: var(--lab-blue, #0284c7);
+  font-size: 0.75rem;
   font-weight: 700;
-  flex-shrink: 0;
-  height: 90px;
-  justify-content: center;
-  width: 90px;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
 }
 
-/* --- 4. Compound Shortcuts --- */
-.card-section-featured {
-  background: var(--color-white);
-  border: 1px solid var(--bg-border);
+.stat-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.stat-pill {
+  background: var(--slate-light, #f8fafc);
+  border: 1px solid var(--slate-border, #e2e8f0);
+  border-radius: 6px;
+  color: var(--slate-mid, #334155);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 4px 10px;
+}
+
+/* --- 4. Feature Highlight Card --- */
+.feature-highlight-card {
+  align-items: center;
+  border-left: 4px solid var(--lab-blue, #0284c7);
+  display: flex;
+  gap: 32px;
+}
+
+.feature-icon {
+  align-items: center;
+  background: var(--cyan-mist, #e0f2fe);
   border-radius: 16px;
-  border-top: 4px solid var(--brand-violet);
-  box-shadow: 0 4px 20px rgba(26, 5, 48, 0.01);
-  margin-bottom: 32px;
-  padding: 48px;
+  color: var(--lab-blue, #0284c7);
+  display: flex;
+  font-size: 36px;
+  height: 80px;
+  justify-content: center;
+  min-width: 80px;
 }
 
-.card-info-box {
-  background: var(--color-mist);
-  border: none;
-  border-radius: 12px;
-  padding: 32px;
+@media (max-width: 768px) {
+  .feature-highlight-card {
+    flex-direction: column;
+    text-align: center;
+  }
 }

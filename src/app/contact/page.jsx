@@ -1,132 +1,194 @@
-'use client';
+'use client'; 
 
 import { useState } from "react";
-import Layout from "@layout/Layout";
-import { supabase } from "@/services/supabaseClient";
-import "@styles/main.css";
-import "@styles/components/forms.css";
+import { supabase } from "@db/supabaseClient";
 
 export default function ContactPage() {
-  const [formStatus, setFormStatus] = useState("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleChange = (e) => {
+    setFormData(prev => ({
+      ...prev,
+      [e.target.id]: e.target.value
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setFormStatus("submitting");
-    setErrorMessage("");
-
-    const formData = new FormData(e.target);
-    const name = formData.get("name");
-    const email = formData.get("email");
-    const subject = formData.get("subject");
-    const message = formData.get("message");
-
-    const web3FormData = new FormData();
-    web3FormData.append("access_key", "397ff88e-3f30-4e1e-9db1-a330f565b886");
-    web3FormData.append("name", name);
-    web3FormData.append("email", email);
-    web3FormData.append("subject", subject);
-    web3FormData.append("message", message);
+    setStatus('submitting');
+    setErrorMessage('');
 
     try {
-      const web3Response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: web3FormData
-      });
+      const { error } = await supabase
+        .from('contact_submissions')
+        .insert([
+          {
+            org_slug: 'genairesearch',
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject,
+            message: formData.message,
+            form_intent: 'contact_page',
+            status: 'pending'
+          }
+        ]);
 
-      const web3Data = await web3Response.json();
+      if (error) throw error;
 
-      if (!web3Response.ok || web3Data.success === false) {
-        throw new Error(`Submission Failed: ${web3Data.message || 'Unknown Error'}`);
-      }
-
-      const { error: supabaseError } = await supabase
-        .from("contact_submissions")
-        .insert([{
-          org_slug: "sivasakthifoundation",
-          name,
-          email,
-          subject,
-          message
-        }]);
-
-      if (supabaseError) throw new Error(`Database Error: ${supabaseError.message}`);
-
-      setFormStatus("success");
-      e.target.reset();
-    } catch (error) {
-      setFormStatus("error");
-      setErrorMessage(error.message || "Something went wrong.");
+      setStatus('success');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      console.error('Error submitting form:', err);
+      setStatus('error');
+      setErrorMessage(err.message || 'Failed to submit inquiry. Please try again.');
     }
   };
 
   return (
-    <Layout title="Contact & Connect" description="Get in touch with Sivasakthi Science Foundation™.">
-      <main className="container py-xl">
-        <header className="hero mb-lg">
+    <div className="page-wrapper">
+      {/* ─── PAGE HERO ─── */}
+      <section className="page-hero">
+        <div className="container">
+          <span className="badge-tag">Get in Touch</span>
           <h1 className="hero-title">Contact & Collaborations</h1>
-          <p className="hero-tagline">Connect with our coordination teams for inquiries, partner operations, or community programs.</p>
-        </header>
+          <p className="hero-subtitle">
+            Connect with GenAI Research Labs for deep learning computational project proposals, multi-omics dataset access, and research fellowships.
+          </p>
+        </div>
+      </section>
 
-        <section className="contact-grid-layout">
-          {/* Info Section: Stacked cards in the left column */}
-          <div className="section-stack">
-            <div className="card p-xl contact-sidebar">
-              <div className="icon-box"><i className="fas fa-map-marker-alt"></i></div>
-              <h3 className="card-title">Foundation Office</h3>
-              <p className="card-body">7, Belhaven Gardens, Kawdiar,<br /> Thiruvananthapuram, Kerala, India</p>
-              <p className="card-body"><strong>Email:</strong> info@sivasakthifoundation.org</p>
-            </div>
+      {/* ─── MAIN CONTACT SECTION ─── */}
+      <section className="section-container">
+        <div className="container">
+          <div className="grid grid-cols-3 gap-lg">
+            
+            {/* Left Column: Context Channels (1 col) */}
+            <aside className="contact-info-sidebar">
+              <div className="card info-card">
+                <h3><i className="fas fa-atom text-cyan"></i> Research Lab Headquarters</h3>
+                <p>
+                  GenAI Research Labs<br />
+                  7, Belhaven Gardens, Kawdiar,<br />
+                  Thiruvananthapuram, Kerala, India
+                </p>
+                <p className="contact-detail-line">
+                  <strong>Email:</strong> labs@genairesearch.org
+                </p>
+              </div>
 
-            <div className="card p-xl contact-sidebar">
-              <div className="icon-box"><i className="fas fa-handshake"></i></div>
-              <h3 className="card-title">Institutional Partnerships</h3>
-              <p className="card-body">We welcome joint biological processing requests and deep learning computational project proposals.</p>
-            </div>
+              <div className="card info-card">
+                <h3><i className="fas fa-dna text-cyan"></i> Multi-Omics & Joint Processing</h3>
+                <p>
+                  We welcome joint biological processing requests, open-source model configuration evaluations, and deep learning computational project proposals from clinical research groups and institutional partners.
+                </p>
+              </div>
 
-            <div className="card p-xl contact-sidebar">
-              <div className="icon-box"><i className="fas fa-users"></i></div>
-              <h3 className="card-title">Engagement Opportunities</h3>
-              <p className="card-body">Volunteers support our educational track pathways through:</p>
-              <ul className="card-list">
-                <li>Science awareness campaigns</li>
-                <li>Computational biology training support</li>
-                <li>Community data outreach pipelines</li>
-              </ul>
-            </div>
+              <div className="card info-card">
+                <h3><i className="fas fa-graduation-cap text-cyan"></i> Internships & Fellowships</h3>
+                <p>Academic researchers, bioinformatics graduates, and AI engineers can interface with our pipelines via:</p>
+                <ul className="sidebar-list">
+                  <li>Computational genomics bootcamps</li>
+                  <li>Postdoctoral research positions</li>
+                  <li>Open-source dataset contributions</li>
+                </ul>
+              </div>
+            </aside>
+
+            {/* Right Column: Interaction Form Block (2 cols) */}
+            <section className="card contact-form-card grid-span-2">
+              {status === 'success' ? (
+                <div className="form-success-box text-center">
+                  <i className="fas fa-check-circle text-cyan success-icon"></i>
+                  <h2>Inquiry Submitted Successfully</h2>
+                  <p>Thank you for reaching out to GenAI Research Labs. Our research team will review your proposal and get back to you shortly.</p>
+                  <button 
+                    onClick={() => setStatus('idle')} 
+                    className="btn-solid"
+                  >
+                    Send Another Message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="contact-form">
+                  {status === 'error' && (
+                    <div className="form-error-banner">
+                      <i className="fas fa-exclamation-triangle"></i> {errorMessage}
+                    </div>
+                  )}
+
+                  <div className="form-group">
+                    <label htmlFor="name">Full Name / Lead Investigator</label>
+                    <input 
+                      type="text" 
+                      id="name" 
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Dr. / Prof. / Your name" 
+                      required 
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="email">Institutional Email Address</label>
+                    <input 
+                      type="email" 
+                      id="email" 
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="name@university.edu" 
+                      required 
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject">Inquiry Classification</label>
+                    <input 
+                      type="text" 
+                      id="subject" 
+                      value={formData.subject}
+                      onChange={handleChange}
+                      placeholder="Research Proposal, Dataset Access, or Fellowship" 
+                      required 
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Collaboration or Technical Details</label>
+                    <textarea 
+                      id="message" 
+                      rows={5} 
+                      value={formData.message}
+                      onChange={handleChange}
+                      placeholder="Describe your computational needs, model requirements, or research parameters..." 
+                      required
+                    ></textarea>
+                  </div>
+
+                  <button 
+                    type="submit" 
+                    className="btn-solid full-width"
+                    disabled={status === 'submitting'}
+                  >
+                    {status === 'submitting' ? (
+                      <>Submitting Pipeline Inquiry...</>
+                    ) : (
+                      <>Submit Pipeline Inquiry <i className="fas fa-paper-plane"></i></>
+                    )}
+                  </button>
+                </form>
+              )}
+            </section>
+
           </div>
-
-          {/* Form Section */}
-          <section className="card p-xl">
-            <h3 className="card-title">Send a Message</h3>
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="form-group">
-                <label htmlFor="name">Full Name</label>
-                <input type="text" id="name" name="name" placeholder="Your name" required />
-              </div>
-              <div className="form-group">
-                <label htmlFor="email">Email Address</label>
-                <input type="email" id="email" name="email" placeholder="name@domain.com" required />
-              </div>
-              <div className="form-group">
-                <label htmlFor="subject">Inquiry Subject</label>
-                <input type="text" id="subject" name="subject" placeholder="General, Partner, or Volunteer" required />
-              </div>
-              <div className="form-group">
-                <label htmlFor="message">Message Details</label>
-                <textarea id="message" name="message" rows="5" placeholder="Type your detailed message here..." required></textarea>
-              </div>
-
-              {formStatus === "success" && <p className="form-feedback success">✓ Thank you! Your message has been sent.</p>}
-              {formStatus === "error" && <p className="form-feedback error">⚠ Error: {errorMessage}</p>}
-
-              <button type="submit" className="submit-btn" disabled={formStatus === "submitting"}>
-                {formStatus === "submitting" ? "Sending..." : "Send Message"}
-              </button>
-            </form>
-          </section>
-        </section>
-      </main>
-    </Layout>
+        </div>
+      </section>
+    </div>
   );
 }

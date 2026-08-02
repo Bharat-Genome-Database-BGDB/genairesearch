@@ -1,58 +1,104 @@
-// src/app/page.jsx
 'use client';
 
-import Layout from "@layout/Layout";
-import "@styles/main.css";
+import Link from 'next/link';
 
 export default function HomePage() {
+  const pillars = [
+    {
+      title: "Generative AI & Annotation Pipelines",
+      desc: "Engineering next-generation computational frameworks (MAYA & VEDA) for automated microbial and eukaryotic genome annotation.",
+      icon: "fas fa-brain",
+      link: "/software"
+    },
+    {
+      title: "Open Access Databases & Pangenomics",
+      desc: "Architecting public-facing genomic repositories (BMGA & BGDB) to map biological diversity and host-microbiome interactions.",
+      icon: "fas fa-database",
+      link: "/databases"
+    },
+    {
+      title: "Advanced Academic Training & Workshops",
+      desc: "Empowering Ph.D. scholars, postdocs, and university faculties through intensive workshops in generative AI, computational genomics, and scientific communication.",
+      icon: "fas fa-graduation-cap",
+      link: "/academics"
+    },
+    {
+      title: "Translational Research & Publications",
+      desc: "Translating multi-omics findings into peer-reviewed journals, open-source software packages, and reproducible bio-pipelines.",
+      icon: "fas fa-microscope",
+      link: "/about"
+    }
+  ];
+
   return (
-    <Layout title="Home" description="Advancing field research, public training, and computational genomics platforms.">
-      <main className="container">
-        
-        {/* 1. Hero Section: Uses hero.css components */}
-        <section className="hero">
-          <div className="hero-content">
-            <h1 className="hero-title">Advancing Scientific Research, Specialized Training & Education</h1>
-            <p className="hero-tagline">
-              Bridging high-throughput genomics with modern computational deep learning systems to serve community welfare and drive open-access scientific discovery.
+    <div className="home-container">
+      {/* ─── HERO SECTION ─── */}
+      <section className="hero-section">
+        <div className="container">
+          <span className="badge-tag">GenAI Research Labs • Computational Core</span>
+          <h1 className="hero-title">
+            Democratizing Eukaryotic & Microbiome Genomics Through Generative Intelligence
+          </h1>
+          <p className="hero-subtitle">
+            GenAI Research Labs bridges multi-omics, evolutionary biology, and artificial intelligence. 
+            From automated genome annotation pipelines to continental-scale microbiome atlases, we build 
+            open-access computational engines to decode life across all domains.
+          </p>
+          <div className="hero-cta-group">
+            <Link href="/software" className="btn-solid">
+              Explore Software & Pipelines <i className="fas fa-arrow-right"></i>
+            </Link>
+            <Link href="/databases" className="btn-outline">
+              Access Genomic Databases
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CORE MISSION NARRATIVE ─── */}
+      <section className="section-container bg-light">
+        <div className="container">
+          <div className="narrative-card card">
+            <h2 className="section-title">Core Mission</h2>
+            <p className="lead-text">
+              At GenAI Research Labs, we believe the bottleneck in modern genomics is no longer data generation—it is interpretation. 
+              We engineer specialized, generative AI frameworks and scalable computational pipelines to solve fundamental challenges 
+              in genome assembly, functional annotation, and comparative genomics.
+            </p>
+            <p className="body-text">
+              Operating at the intersection of non-profit research governance (via the <strong>Sivasakthi Science Foundation</strong>) 
+              and academic excellence, our labs pioneer end-to-end multi-omics architectures. Whether resolving hypervariable 
+              eukaryotic loci or constructing native biodiversity databases, our goal remains singular: turning high-dimensional sequence data 
+              into actionable biological intelligence.
             </p>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 2. Mission Statement: Uses layout.css scaffolding */}
-        <section className="mission-summary">
-          <h2>Our Core Scientific Manifesto</h2>
-          <p>
-            Sivasakthi Science Foundation™ is structured around a clear directive: moving beyond raw data processing to establish meaningful, verifiable computational breakthroughs. By supplying infrastructure, computational analytics pipelines, and milestone grants, we build environment models engineered for the long-term advancement of science and biological insight.
-          </p>
-        </section>
-
-        {/* 3. Platforms Grid: Uses layout.css (.grid) + cards.css (.card) */}
-        <section className="verticals-wrapper">
-          <div className="grid grid-3"> {/* Updated to use standard grid system */}
-            
-            <div className="card">
-              <div className="card-icon"><i className="fas fa-dna"></i></div>
-              <h3 className="card-title">Genomics & BioInfo</h3>
-              <p className="card-body">Deploying open-source sequence processing maps and data hubs to archive and analyze biological datasets across regional profiles.</p>
-            </div>
-
-            <div className="card">
-              <div className="card-icon"><i className="fas fa-brain"></i></div>
-              <h3 className="card-title">Artificial Intelligence</h3>
-              <p className="card-body">Leveraging neural pattern mapping and computational deep learning to speed up predictive sequence modeling and translational informatics.</p>
-            </div>
-
-            <div className="card">
-              <div className="card-icon"><i className="fas fa-seedling"></i></div>
-              <h3 className="card-title">Incubator Systems</h3>
-              <p className="card-body">Providing independent research funding, high-performance cloud compute assets, and direct academic pipelines for emerging scientific talents.</p>
-            </div>
-
+      {/* ─── 4-CARD PILLARS GRID ─── */}
+      <section className="section-container">
+        <div className="container">
+          <div className="section-header text-center">
+            <h2 className="section-title">Key Pillars at a Glance</h2>
+            <p className="section-subtitle">Our core operational and scientific research verticals</p>
           </div>
-        </section>
-
-      </main>
-    </Layout>
+          
+          <div className="grid grid-cols-2 gap-md">
+            {pillars.map((pillar, idx) => (
+              <div key={idx} className="card pillar-card">
+                <div className="icon-wrapper">
+                  <i className={pillar.icon}></i>
+                </div>
+                <h3>{pillar.title}</h3>
+                <p>{pillar.desc}</p>
+                <Link href={pillar.link} className="link-arrow">
+                  Learn More <i className="fas fa-chevron-right"></i>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
