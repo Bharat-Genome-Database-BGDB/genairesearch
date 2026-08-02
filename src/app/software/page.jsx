@@ -42,7 +42,7 @@ export default function SoftwarePage() {
         <div className="container">
           <div className="grid grid-cols-1 gap-lg">
             {platforms.map((item, idx) => (
-              <div key={idx} className="card platform-card">
+              <div key={idx} className="card">
                 <div className="card-header-flex">
                   <h2>{item.name}</h2>
                   <span className="badge-accent">{item.badge}</span>

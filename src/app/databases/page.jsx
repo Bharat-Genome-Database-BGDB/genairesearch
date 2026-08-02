@@ -34,7 +34,7 @@ export default function DatabasesPage() {
         <div className="container">
           <div className="grid grid-cols-2 gap-md">
             {databases.map((db, idx) => (
-              <div key={idx} className="card db-card">
+              <div key={idx} className="card">
                 <span className="db-tag">{db.tag}</span>
                 <h2>{db.name}</h2>
                 <p>{db.desc}</p>

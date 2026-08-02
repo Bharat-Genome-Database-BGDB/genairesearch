@@ -41,7 +41,7 @@ export default function AcademicsPage() {
           </div>
           <div className="grid grid-cols-3 gap-md">
             {courses.map((course, idx) => (
-              <div key={idx} className="card course-card">
+              <div key={idx} className="card">
                 <span className="badge-light">{course.target}</span>
                 <h3>{course.title}</h3>
                 <p>{course.desc}</p>
@@ -54,7 +54,7 @@ export default function AcademicsPage() {
       {/* ─── UNIVERSITY PARTNERSHIP FEATURE ─── */}
       <section className="section-container bg-light">
         <div className="container">
-          <div className="card feature-highlight-card">
+          <div className="card">
             <div className="feature-icon">
               <i className="fas fa-university"></i>
             </div>

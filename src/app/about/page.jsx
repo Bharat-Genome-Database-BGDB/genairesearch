@@ -36,7 +36,7 @@ export default function AboutPage() {
       {/* ─── NARRATIVE SECTION ─── */}
       <section className="section-container">
         <div className="container">
-          <div className="card editorial-card">
+          <div className="card">
             <h2>Governance & Foundation Context</h2>
             <p className="lead-text">
               GenAI Research Labs operates as a specialized research entity supported by the 

@@ -1,10 +1,12 @@
-// src/app/faq/page.jsx
 'use client';
-import Layout from "@layout/Layout";
+
+import { useState } from "react";
 import "@styles/main.css";
 
-export default function FaqPage() {
-  const faqData = [
+export default function FAQPage() {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const faqs = [
     {
       q: "What is GenAI Research Labs?",
       a: "GenAI Research Labs is an interdisciplinary computational research arm operating under the Sivasakthi Science Foundation umbrella. We focus explicitly on the intersection of deep learning and multi-omics, developing state-of-the-art machine learning models to decode complex biological sequences, accelerate structural biology pipelines, and optimize drug discovery."
@@ -32,23 +34,30 @@ export default function FaqPage() {
   ];
 
   return (
-   
-      <main className="faq-page-wrapper">
-        
-        <header className="hero-identity-group">
-          <h1 className="hero-main-title">Frequently Asked Questions</h1>
-          <p className="hero-sub-tagline">Technical, operational, and architectural answers regarding our computational pipelines.</p>
-        </header>
+    <main className="container">
+      
+      <header className="hero-identity-group">
+        <h1 className="hero-main-title">Frequently Asked Questions</h1>
+        <p className="hero-sub-tagline">
+          Common inquiries regarding computational access, research partnerships, open-access databases, and academic fellowships.
+        </p>
+      </header>
 
-        <section className="faq-container">
-          {faqData.map((item, idx) => (
-            <div key={idx} className="faq-block">
-              <h2 className="faq-heading">{item.q}</h2>
-              <p className="faq-answer">{item.a}</p>
+      <div className="faq-list">
+        {faqs.map((faq, idx) => (
+          <article key={idx} className="card">
+            <h3 className="faq-question">
+              <i className="fas fa-question-circle"></i>
+              {faq.q}
+            </h3>
+            <div className="faq-answer">
+              <p className="body-text">{faq.a}</p>
             </div>
-          ))}
-        </section>
+          </article>
+        ))}
+      </div>
 
-      </main>
+    </main>
   );
+
 }

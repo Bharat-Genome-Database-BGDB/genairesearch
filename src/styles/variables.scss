@@ -2,7 +2,6 @@
 
 // 🎨 GenAI Research Labs Core Palette Tokens (SCSS Variables)
 $lab-blue: #0284c7;           // Scientific Deep Blue
-$lab-blue-hover: #0369a1;     // Deep Blue Hover State
 $lab-blue-dark: #0c4a6e;      // Deep Blue Slate Accent
 $tech-cyan: #38bdf8;          // High-tech Cyan Accent
 $tech-cyan-hover: #0284c7;    // Cyan Hover Accent
@@ -41,17 +40,20 @@ $transition-smooth: 0.2s ease;
   --color-white: #ffffff;
 
   /* ─── COMPONENT BRAND ALIASES (GENAI RE-MAPPING) ─── */
+  --brand-primary: var(--lab-blue);
   --brand-accent: var(--lab-blue);
   --brand-violet: var(--lab-blue);
   --brand-violet-hover: var(--lab-blue-hover);
   --brand-plum: var(--slate-dark);
   --brand-plum-mid: var(--lab-blue-dark);
-  --brand-royal: var(--lab-blue);
+  --brand-royal: var(--lab-blue-dark);
   --brand-lilac: var(--tech-cyan);
+  
   --color-lavender: var(--tech-cyan);
   --color-mist: var(--cyan-mist);
   --color-muted: var(--slate-muted);
   --color-soft-bg: var(--slate-light);
+  --color-deep: var(--lab-blue-dark);
 
   /* ─── SEMANTIC ALIASES ─── */
   --bg-canvas: #ffffff;

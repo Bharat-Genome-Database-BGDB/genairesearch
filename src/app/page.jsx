@@ -58,7 +58,7 @@ export default function HomePage() {
       {/* ─── CORE MISSION NARRATIVE ─── */}
       <section className="section-container bg-light">
         <div className="container">
-          <div className="narrative-card card">
+          <div className="card">
             <h2 className="section-title">Core Mission</h2>
             <p className="lead-text">
               At GenAI Research Labs, we believe the bottleneck in modern genomics is no longer data generation—it is interpretation. 
