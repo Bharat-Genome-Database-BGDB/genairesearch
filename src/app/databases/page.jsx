@@ -5,13 +5,13 @@ import Link from 'next/link';
 export default function DatabasesPage() {
   const databases = [
     {
-      name: "BMGA (Indian Gut Microbiome Atlas)",
+      name: "BMGA (Bharat Microbiome Genome Atlas)",
       tag: "Continental Metagenomics",
       desc: "A comprehensive, curated metagenomic database mapping the taxonomic and functional diversity of the Indian population's gut microbiome. BMGA catalogues novel metagenome-assembled genomes (MAGs), antimicrobial resistance (AMR) profiles, and metabolic pathway variations across diverse demographics.",
       stats: ["10,000+ MAGs", "AMR Profiles", "Metabolic Atlases"]
     },
     {
-      name: "BGDB (Bharat Genome Database)",
+      name: "BGDB (Biodiversity Genomic Database)",
       tag: "Eukaryotic & Biodiversity",
       desc: "A public genomic database dedicated to cataloguing native plant, animal, and endemic eukaryotic species genomes. BGDB serves as a central hub for biodiversity conservation, evolutionary tracking, and comparative pangenomics across South Asia.",
       stats: ["Endemic Species", "Pangenome Views", "FASTA/GFF Access"]

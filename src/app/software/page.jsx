@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
+import "@styles/main.css";
 
 export default function SoftwarePage() {
   const platforms = [
     {
-      name: "MAYA (Microbial Annotation Yield Engine)",
+      name: "MAYA (Multistage Analysis prokarYotic Annotations)",
       badge: "Flagship AI Suite",
       desc: "An end-to-end, LLM-enhanced pipeline for automated bacterial, viral, and fungal genome annotation. MAYA integrates structural gene prediction, functional domain assignment, and novel biosynthetic gene cluster (BGC) identification into a single reproducible computational workflow.",
       features: [
@@ -15,7 +16,7 @@ export default function SoftwarePage() {
       ]
     },
     {
-      name: "VEDA (Eukaryotic Variant & Expression Discovery Architecture)",
+      name: "VEDA (Versatile Engine for Data Annotation)",
       badge: "Eukaryotic Deep Learning",
       desc: "A deep learning framework tailored for complex eukaryotic assemblies. VEDA leverages sequence transformer models to resolve splice-site junctions, non-coding RNA elements, and structural variants across large, repeat-heavy eukaryotic genomes.",
       features: [
