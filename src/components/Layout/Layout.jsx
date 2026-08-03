@@ -1,56 +1,52 @@
-// src/app/layout.jsx
+'use client';
 
+import { useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import "@/app/globals.scss";
-import "@styles/variables.scss";
 
-export const metadata = {
-  title: {
-    default: "GenAI Research Labs | Computational Genomics & Molecular AI",
-    template: "%s | GenAI Research Labs"
-  },
-  description: "Advancing interdisciplinary research at the intersection of deep learning and multi-omics.",
-  keywords: ["Computational Genomics", "GenAI Labs", "Deep Learning Biology", "Multi-Omics"],
-  icons: {
-    icon: "/favicon.ico", // Points to public/favicon.ico
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
-  },
-};
+/**
+ * @component Layout
+ * @description Master framework template wrapper handling dynamic document titles, 
+ * meta descriptions, cache-busting favicon linking, and rendering the global Header and Footer shell.
+ */
+export default function Layout({ title, description, children }) {
 
-export default function RootLayout({ children }) {
+  useEffect(() => {
+    const baseBranding = "GenAI Research Labs";
+
+    // 1. Handle Dynamic Breadcrumb Document Titles
+    if (!title || title.toLowerCase() === "home") {
+      document.title = baseBranding;
+    } else {
+      document.title = `${title} | ${baseBranding}`;
+    }
+
+    // 2. Dynamically Update Meta Description Tag for SEO Crawlers
+    if (description) {
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.name = 'description';
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.content = description;
+    }
+
+    // 3. Force-Inject Favicon to Override Aggressive Browser Caches
+    let faviconLink = document.querySelector('link[rel="icon"]') || document.querySelector('link[rel="shortcut icon"]');
+    if (!faviconLink) {
+      faviconLink = document.createElement('link');
+      faviconLink.rel = 'icon';
+      document.head.appendChild(faviconLink);
+    }
+    faviconLink.href = `/favicon.ico?v=${Date.now()}`;
+  }, [title, description]);
+
   return (
-    <html lang="en">
-      <head>
-        {/* Favicon fallback link */}
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-
-        {/* Google Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" 
-          rel="stylesheet" 
-        />
-
-        {/* Font Awesome v6 */}
-        <link
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-          crossOrigin="anonymous"
-          referrerPolicy="no-referrer"
-        />
-      </head>
-      <body>
-        <Header />
-
-        <main style={{ minHeight: '80vh', position: 'relative' }}>
-          {children}
-        </main>
-
-        <Footer />
-      </body>
-    </html>
+    <>
+      <Header />
+      {children}
+      <Footer />
+    </>
   );
 }
