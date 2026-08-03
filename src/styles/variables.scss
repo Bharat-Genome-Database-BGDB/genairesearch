@@ -23,8 +23,8 @@ $max-content-width: 1000px;
 $transition-smooth: 0.2s ease;
 
 :root {
-  /* ─── BRAND CORE PALETTE ─── */
-  --brand-primary: #0f172a;
+  /* ─── BRAND CORE LEGEND (For Reference) ─── */
+  --brand-primary: #0284c7;
   --brand-primary-hover: #0369a1;
   --brand-secondary: #0c4a6e;
   --brand-accent: #38bdf8;
@@ -46,23 +46,23 @@ $transition-smooth: 0.2s ease;
   --text-muted: #64748b;
 
   /* ─── BUTTON COMPONENT TOKENS ─── */
-  --btn-bg-primary: var(--brand-primary);
-  --btn-bg-primary-hover: var(--brand-primary-hover);
-  --btn-bg-secondary: var(--bg-section);
-  --btn-bg-secondary-hover: var(--brand-surface-subtle);
-  --btn-border-secondary: var(--bg-border);
+  --btn-bg-primary: #0284c7;
+  --btn-bg-primary-hover: #0369a1;
+  --btn-bg-secondary: #f8fafc;
+  --btn-bg-secondary-hover: #e0f2fe;
+  --btn-border-secondary: #e2e8f0;
   --btn-text-primary: #ffffff;
-  --btn-text-secondary: var(--ink-primary);
+  --btn-text-secondary: #0f172a;
 
   /* ─── CARD COMPONENT TOKENS ─── */
   --card-bg: #ffffff;
   --card-border: #e2e8f0;
-  --card-border-accent: var(--brand-primary);
+  --card-border-accent: #0284c7;
   --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
   --card-shadow-hover: 0 8px 24px rgba(2, 132, 199, 0.12);
 
   /* ─── FORM COMPONENT TOKENS ─── */
-  --form-focus-ring: var(--brand-primary);
+  --form-focus-ring: #0284c7;
   --form-input-bg: #ffffff;
   --form-input-border: #e2e8f0;
 
