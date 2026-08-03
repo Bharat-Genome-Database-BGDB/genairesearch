@@ -1,4 +1,4 @@
-# Gen AI Research
+# GenAI Research
 
 ## 🎯 Project Overview
 This repository contains the source code for the Sivasakthi Science Foundation (SSF) website. The site serves as the foundation's public presence, focusing on its strategic scientific narrative, publications, and internship fellowships.

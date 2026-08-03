@@ -50,7 +50,7 @@ export default function ContactPage() {
         <header className="hero mb-lg">
           <h1 className="hero-title">Contact & Collaborations</h1>
           <p className="hero-tagline">
-            Connect with our core computational lab teams for research joint-ventures, academic fellowships, or data pipeline inquiries.
+            Connect with our team for research joint-ventures, academic fellowships, or data pipeline inquiries.
           </p>
         </header>
 
@@ -65,7 +65,6 @@ export default function ContactPage() {
                 7, Belhaven Gardens, Kawdiar,<br />
                 Thiruvananthapuram, Kerala, India
               </p>
-              <p className="card-body"><strong>Email:</strong> labs@genairesearch.org</p>
             </div>
 
             <div className="card p-xl contact-sidebar">
@@ -120,7 +119,7 @@ export default function ContactPage() {
               )}
 
               <button type="submit" className="submit-btn" disabled={formStatus === "submitting"}>
-                {formStatus === "submitting" ? "Submitting Pipeline Inquiry..." : "Submit Pipeline Inquiry"}
+                {formStatus === "submitting" ? "Submitting Inquiry..." : "Submit Inquiry"}
               </button>
             </form>
           </section>

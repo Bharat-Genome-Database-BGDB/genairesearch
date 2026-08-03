@@ -51,7 +51,7 @@ const Footer = () => {
 
         {/* Column 1: Core Branding Block */}
         <div className="footer-brand">
-          <strong className="footer-brand-title">Gen AI Research Labs</strong>
+          <strong className="footer-brand-title">GenAI Research Labs</strong>
           <address className="footer-address">
             Kowdiar, Thiruvananthapuram,<br />
             Kerala, India
