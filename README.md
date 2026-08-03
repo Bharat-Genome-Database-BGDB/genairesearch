@@ -5,6 +5,65 @@ This repository contains the source code for the Sivasakthi Science Foundation (
 
 ---
 
+## 🚀 Getting Started
+
+Follow these steps to get the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+Make sure you have the following installed on your system:
+- [Node.js](https://nodejs.org/) (v18.x or later is recommended)
+- A package manager: [npm](https://www.npmjs.com/), [yarn](https://yarnpkg.com/), or [pnpm](https://pnpm.io/)
+
+### 1. Clone the Repository
+
+First, clone this repository to your local machine:
+
+```bash
+git clone <repository-url>
+cd genairesearch
+```
+
+### 2. Install Dependencies
+
+Install the project dependencies using your preferred package manager:
+
+```bash
+npm install
+```
+
+### 3. Set Up Environment Variables
+
+This project uses Supabase for its backend services. You'll need to configure your environment variables to connect to a Supabase instance.
+
+1.  Create a new file named `.env.local` in the root of the project.
+2.  Add your Supabase project URL and `anon` key to this file:
+
+    ```
+    NEXT_PUBLIC_SUPABASE_URL=YOUR_SUPABASE_URL
+    NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+    ```
+
+You can find these credentials in your Supabase project's API settings.
+
+### 4. Run the Development Server
+
+To start the development server, run the following command:
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000 in your browser to see the application.
+
+### 5. Running Tests
+
+The project is configured with Vitest for unit and component testing. To execute the test suite, run:
+
+```bash
+npm run test
+```
+
 ## 🧱 Key Architectural Pillars
 
 ### 1. Shift-Left Quality Gate (Vitest + JSDOM)
