@@ -1,74 +1,78 @@
-/* src/styles/variables.scss */
+/* src/styles/variables.scss - GenAI Research Labs Theme Tokens */
 
-// 🎨 GenAI Research Labs Core Palette Tokens (SCSS Variables)
-$lab-blue: #0284c7;           // Scientific Deep Blue
+// 🎨 SCSS Palette Variables
+$lab-blue: #0284c7;           // Primary Scientific Blue
+$lab-blue-hover: #0369a1;     // Hover Blue Accent
 $lab-blue-dark: #0c4a6e;      // Deep Blue Slate Accent
-$tech-cyan: #38bdf8;          // High-tech Cyan Accent
-$tech-cyan-hover: #0284c7;    // Cyan Hover Accent
+$tech-cyan: #38bdf8;          // High-tech Cyan
+$tech-cyan-hover: #0284c7;    // Cyan Hover
 $cyan-mist: #e0f2fe;          // Light Cyan Tint Canvas
 
-$slate-dark: #0f172a;         // Deep Slate Primary Text / Dark Elements
-$slate-mid: #334155;          // Medium Slate Secondary Text
-$slate-muted: #64748b;        // Soft Slate Copy
-$slate-border: #e2e8f0;       // Boundary Line / Border
-$slate-light: #f8fafc;        // Clean Computational Light Canvas
+$slate-dark: #0f172a;         // Primary Dark Text / Dark Headers
+$slate-mid: #334155;          // Medium Body Text
+$slate-muted: #64748b;        // Soft Muted Copy
+$slate-border: #e2e8f0;       // Component Borders
+$slate-light: #f8fafc;        // Subtitle & Secondary Canvas
 $color-white: #ffffff;
 
-// 🖋 Typography Hierarchy
+// 🖋 Typography & Structural Variables
 $font-sans: 'Inter', system-ui, -apple-system, sans-serif;
 $font-serif: 'Cormorant Garamond', Georgia, serif;
-
-// 📐 Structural Standards
-$border-radius-bento: 12px;   // Standard for rectangular flat bento cards
+$border-radius-bento: 12px;
 $max-content-width: 1000px;
 $transition-smooth: 0.2s ease;
 
 :root {
-  /* ─── GENAI RESEARCH LABS PALETTE TOKENS ─── */
-  --lab-blue: #0284c7;
-  --lab-blue-hover: #0369a1;
-  --lab-blue-dark: #0c4a6e;
-  --tech-cyan: #38bdf8;
-  --tech-cyan-hover: #0284c7;
-  --cyan-mist: #e0f2fe;
+  /* ─── BRAND CORE PALETTE ─── */
+  --brand-primary: #0284c7;
+  --brand-primary-hover: #0369a1;
+  --brand-secondary: #0c4a6e;
+  --brand-accent: #38bdf8;
+  --brand-accent-hover: #0284c7;
+  --brand-surface-subtle: #e0f2fe;
 
-  --slate-dark: #0f172a;
-  --slate-mid: #334155;
-  --slate-muted: #64748b;
-  --slate-border: #e2e8f0;
-  --slate-light: #f8fafc;
-  --color-white: #ffffff;
-
-  /* ─── COMPONENT BRAND ALIASES (GENAI RE-MAPPING) ─── */
-  --brand-primary: var(--lab-blue);
-  --brand-accent: var(--lab-blue);
-  --brand-violet: var(--lab-blue);
-  --brand-violet-hover: var(--lab-blue-hover);
-  --brand-plum: var(--slate-dark);
-  --brand-plum-mid: var(--lab-blue-dark);
-  --brand-royal: var(--lab-blue-dark);
-  --brand-lilac: var(--tech-cyan);
-  
-  --color-lavender: var(--tech-cyan);
-  --color-mist: var(--cyan-mist);
-  --color-muted: var(--slate-muted);
-  --color-soft-bg: var(--slate-light);
-  --color-deep: var(--lab-blue-dark);
-
-  /* ─── SEMANTIC ALIASES ─── */
+  /* ─── BACKGROUND & CANVAS ─── */
+  --bg-border: #e2e8f0;
   --bg-canvas: #ffffff;
   --bg-main: #ffffff;
   --bg-section: #f8fafc;
-  --bg-border: #e2e8f0;
 
-  --ink-primary: #0f172a;     /* Deep slate standard text */
-  --ink-secondary: #334155;
+  /* ─── TYPOGRAPHY TOKENS ─── */
   --ink-muted: #64748b;
+  --ink-primary: #0f172a;
+  --ink-secondary: #334155;
   --text-heading: #0f172a;
   --text-main: #334155;
-  --text-muted: #64748b;      /* Soft slate body copy */
+  --text-muted: #64748b;
 
-  /* ─── LAYOUT & TYPOGRAPHY ─── */
+  /* ─── BUTTON COMPONENT TOKENS ─── */
+  --btn-bg-primary: var(--brand-primary);
+  --btn-bg-primary-hover: var(--brand-primary-hover);
+  --btn-bg-secondary: var(--bg-section);
+  --btn-bg-secondary-hover: var(--brand-surface-subtle);
+  --btn-border-secondary: var(--bg-border);
+  --btn-text-primary: #ffffff;
+  --btn-text-secondary: var(--ink-primary);
+
+  /* ─── CARD COMPONENT TOKENS ─── */
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-border-accent: var(--brand-primary);
+  --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --card-shadow-hover: 0 8px 24px rgba(2, 132, 199, 0.12);
+
+  /* ─── FORM COMPONENT TOKENS ─── */
+  --form-focus-ring: var(--brand-primary);
+  --form-input-bg: #ffffff;
+  --form-input-border: #e2e8f0;
+
+  /* ─── NAVIGATION & FOOTER ─── */
+  --footer-bg: #0f172a;
+  --footer-text: #f8fafc;
+  --header-bg: #ffffff;
+  --header-border: #e2e8f0;
+
+  /* ─── TYPOGRAPHY & LAYOUT STANDARDS ─── */
   --border-radius-bento: 12px;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;

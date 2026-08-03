@@ -4,34 +4,22 @@
 .btn-outline,
 .form-submit-btn {
   align-items: center;
+  background: var(--lab-blue, #0284c7);
+  border: 1px solid var(--lab-blue, #0284c7);
   border-radius: 8px;
+  color: #ffffff;
   cursor: pointer;
   display: inline-flex;
   font-family: var(--font-sans, sans-serif);
-  font-size: 14px;
+  font-size: 0.95rem;
   font-weight: 600;
   gap: 8px;
   justify-content: center;
-  padding: 12px 24px;
+  padding: 14px 24px;
   text-align: center;
   text-decoration: none;
   transition: all var(--transition-smooth, 0.2s ease);
-}
-
-/* Solid Primary Button */
-.btn-solid,
-.form-submit-btn {
-  background: var(--lab-blue, #0284c7);
-  border: 1px solid var(--lab-blue, #0284c7);
-  color: #ffffff;
-}
-
-.btn-solid:hover,
-.form-submit-btn:hover {
-  background: var(--lab-blue-hover, #0369a1);
-  border-color: var(--lab-blue-hover, #0369a1);
-  color: #ffffff;
-  transform: translateY(-2px);
+  width: 100%;
 }
 
 .btn-solid:disabled,
@@ -42,16 +30,38 @@
   transform: none;
 }
 
-/* Outline Secondary Button */
-.btn-outline {
-  background: transparent;
-  border: 1px solid var(--slate-border, #e2e8f0);
-  color: var(--slate-dark, #0f172a);
-}
-
-.btn-outline:hover {
+.btn-solid:hover,
+.form-submit-btn:hover {
   background: var(--cyan-mist, #e0f2fe);
   border-color: var(--tech-cyan, #38bdf8);
   color: var(--lab-blue, #0284c7);
   transform: translateY(-2px);
+}
+
+/* Accent Button (Crimson Red) */
+.btn-accent {
+  background: var(--crimson-red, #dc2626);
+  border: 1px solid var(--crimson-red, #dc2626);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: var(--crimson-red-hover, #b91c1c);
+  border-color: var(--crimson-red-hover, #b91c1c);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Outline Button */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--slate-border, #e2e8f0);
+  color: var(--slate-mid, #334155);
+}
+
+.btn-outline:hover {
+  background: var(--mint-mist, #ecfdf5);
+  border-color: var(--health-green, #059669);
+  color: var(--health-green-dark, #064e3b);
 }
