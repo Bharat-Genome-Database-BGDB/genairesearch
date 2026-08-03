@@ -1,11 +1,11 @@
-/* src/styles/footer.css */
+/* src/styles/footer.css - Universal Footer Component Styles */
 
-/* --- 1. Shell --- */
+/* ─── 1. Shell ─── */
 .site-footer {
-  background-color: var(--slate-dark, #0f172a); 
-  border-top: 1px solid var(--slate-border, #e2e8f0);
-  color: var(--slate-muted, #64748b);
-  font-family: var(--font-sans, 'Inter', sans-serif);
+  background-color: var(--footer-bg);
+  border-top: 1px solid var(--bg-border);
+  color: var(--footer-text);
+  font-family: var(--font-sans);
   padding: 60px 24px 40px;
   width: 100%;
 }
@@ -23,7 +23,7 @@
   grid-template-columns: 2fr repeat(3, 1fr);
 }
 
-/* --- 2. Branding Column --- */
+/* ─── 2. Branding Column ─── */
 .footer-brand {
   display: flex;
   flex-direction: column;
@@ -31,27 +31,29 @@
 }
 
 .footer-brand-title {
-  color: var(--color-white, #ffffff);
-  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  color: #ffffff;
+  font-family: var(--font-serif);
   font-size: 22px;
   font-weight: 700;
   margin: 0;
 }
 
 .footer-address {
-  color: var(--slate-muted, #64748b);
+  color: var(--footer-text);
   font-size: 14px;
   font-style: normal;
   line-height: 1.6;
+  opacity: 0.85;
 }
 
 .footer-copyright {
-  color: var(--slate-muted, #64748b);
+  color: var(--footer-text);
   font-size: 12px;
   margin-top: 8px;
+  opacity: 0.6;
 }
 
-/* --- 3. Link Blocks --- */
+/* ─── 3. Link Blocks ─── */
 .footer-links {
   display: flex;
   flex-direction: column;
@@ -59,7 +61,7 @@
 }
 
 .footer-links h4 {
-  color: var(--tech-cyan, #38bdf8);
+  color: var(--brand-accent);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -68,17 +70,19 @@
 }
 
 .footer-links a {
-  color: var(--slate-muted, #64748b);
+  color: var(--footer-text);
   display: block;
   font-size: 14px;
-  transition: color 0.2s ease;
+  opacity: 0.85;
+  transition: all var(--transition-smooth, 0.2s ease);
 }
 
 .footer-links a:hover {
-  color: var(--slate-light, #f8fafc);
+  color: #ffffff;
+  opacity: 1;
 }
 
-/* --- 4. Responsive --- */
+/* ─── 4. Responsive Layout ─── */
 @media (max-width: 768px) {
   .footer-inner {
     grid-template-columns: 1fr;
