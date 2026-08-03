@@ -1,7 +1,4 @@
 // src/app/layout.jsx
-
-import Header from "@/components/Layout/Header"; // Adjust paths if your folder aliases differ
-import Footer from "@/components/Layout/Footer";
 import "./globals.scss";
 import "@styles/variables.scss";
 
@@ -21,9 +18,9 @@ export default function RootLayout({ children }) {
         {/* Google Fonts Preconnect and Optimization */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" 
-          rel="stylesheet" 
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
         />
 
         {/* Font Awesome v6 CSS CDN link matching original code setup */}
@@ -35,14 +32,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <Header />
-
-        {/* Main layout container with relative positioning to prevent fixed-header collision */}
-        <main style={{ minHeight: '80vh', position: 'relative' }}>
-          {children}
-        </main>
-
-        <Footer />
+        {children}
       </body>
     </html>
   );

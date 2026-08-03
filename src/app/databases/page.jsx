@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import Layout from '@layout/Layout';
+import "@styles/main.css";
 
 export default function DatabasesPage() {
   const databases = [
@@ -19,40 +21,59 @@ export default function DatabasesPage() {
   ];
 
   return (
-    <div className="page-wrapper">
-      <section className="page-hero">
-        <div className="container">
-          <span className="badge-tag">FAIR Data Repositories</span>
+    <Layout 
+      title="Genomic Databases & Repositories | GenAI Research Labs" 
+      description="Open-access genomic repositories mapping population metagenomics, gut microbiome dynamics, and regional biological diversity."
+    >
+      <main className="container py-xl">
+        {/* ─── HERO SECTION ─── */}
+        <header className="hero mb-lg">
+          <span className="badge mb-md">FAIR Data Repositories</span>
           <h1 className="hero-title">Genomic Databases & Repositories</h1>
-          <p className="hero-subtitle">
+          <p className="hero-tagline">
             Open-access genomic repositories mapping population metagenomics, gut microbiome dynamics, and regional biological diversity.
           </p>
-        </div>
-      </section>
+        </header>
 
-      <section className="section-container">
-        <div className="container">
-          <div className="grid grid-cols-2 gap-md">
+        {/* ─── DATABASES GRID ─── */}
+        <section className="section-stack">
+          <div className="grid-2">
             {databases.map((db, idx) => (
-              <div key={idx} className="card">
-                <span className="db-tag">{db.tag}</span>
-                <h2>{db.name}</h2>
-                <p>{db.desc}</p>
-                <div className="stat-pill-group">
-                  {db.stats.map((stat, sIdx) => (
-                    <span key={sIdx} className="stat-pill">{stat}</span>
-                  ))}
+              <div key={idx} className="card p-xl flex flex-column justify-content-between">
+                <div>
+                  <span className="badge mb-md">{db.tag}</span>
+                  <h2 className="card-title" style={{ fontSize: '1.75rem' }}>{db.name}</h2>
+                  <p className="card-body mb-lg" style={{ marginTop: '12px' }}>{db.desc}</p>
+                  
+                  <div className="flex flex-wrap gap-md mb-lg">
+                    {db.stats.map((stat, sIdx) => (
+                      <span 
+                        key={sIdx} 
+                        style={{
+                          backgroundColor: 'var(--brand-surface-subtle)',
+                          borderRadius: '20px',
+                          color: 'var(--brand-primary)',
+                          fontSize: '0.85rem',
+                          fontWeight: 600,
+                          padding: '6px 14px'
+                        }}
+                      >
+                        {stat}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="card-footer-action">
-                  <Link href="/contact?intent=database_access" className="btn-outline full-width">
+
+                <div style={{ marginTop: '24px' }}>
+                  <Link href="/contact?intent=database_access" className="btn-outline" style={{ width: '100%' }}>
                     Explore Repository <i className="fas fa-external-link-alt"></i>
                   </Link>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </main>
+    </Layout>
   );
 }

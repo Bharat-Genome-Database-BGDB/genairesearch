@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import Layout from '@layout/Layout';
+import "@styles/main.css";
 
 export default function AcademicsPage() {
   const courses = [
@@ -22,58 +24,62 @@ export default function AcademicsPage() {
   ];
 
   return (
-    <div className="page-wrapper">
-      <section className="page-hero">
-        <div className="container">
-          <span className="badge-tag">Academic Excellence</span>
+    <Layout 
+      title="Academic Programs & Research Mentorship | GenAI Research Labs" 
+      description="Bridging the gap between computational innovation and academic curriculum through workshops, research guidance, and degree development."
+    >
+      <main className="container py-xl">
+        {/* ─── HERO SECTION ─── */}
+        <header className="hero mb-lg">
+          <span className="badge mb-md">Academic Excellence</span>
           <h1 className="hero-title">Academic Programs & Research Mentorship</h1>
-          <p className="hero-subtitle">
+          <p className="hero-tagline">
             Bridging the gap between computational innovation and academic curriculum through workshops, research guidance, and degree development.
           </p>
-        </div>
-      </section>
+        </header>
 
-      {/* ─── COURSES LIST ─── */}
-      <section className="section-container">
-        <div className="container">
-          <div className="section-header">
+        {/* ─── COURSES LIST ─── */}
+        <section className="section-stack mb-xl">
+          <div className="text-center mb-lg">
             <h2>Academic Workshops & Mentorship Tracks</h2>
           </div>
-          <div className="grid grid-cols-3 gap-md">
+          <div className="grid-3">
             {courses.map((course, idx) => (
-              <div key={idx} className="card">
-                <span className="badge-light">{course.target}</span>
-                <h3>{course.title}</h3>
-                <p>{course.desc}</p>
+              <div key={idx} className="card p-xl flex flex-column justify-content-between">
+                <div>
+                  <span className="badge mb-md">{course.target}</span>
+                  <h3 className="card-title">{course.title}</h3>
+                  <p className="card-body">{course.desc}</p>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── UNIVERSITY PARTNERSHIP FEATURE ─── */}
-      <section className="section-container bg-light">
-        <div className="container">
-          <div className="card">
-            <div className="feature-icon">
-              <i className="fas fa-university"></i>
+        {/* ─── UNIVERSITY PARTNERSHIP FEATURE ─── */}
+        <section className="section-stack">
+          <div className="card p-xl">
+            <div className="flex align-items-center gap-md mb-md">
+              <div className="icon-box">
+                <i className="fas fa-university"></i>
+              </div>
+              <span className="badge">Curriculum Development for NICHE</span>
             </div>
-            <div className="feature-content">
-              <span className="badge-accent">Curriculum Development for NICHE</span>
-              <h2>Master's Program in Microbiome Studies</h2>
-              <p>
-                Developed in partnership with the <strong>Noorul Islam Centre for Higher Education (NICHE)</strong>, 
-                this pioneer curriculum offers a multidisciplinary postgraduate degree bridging metagenomics, computational biology, 
-                clinical microbiome applications, and biostatistics. It prepares students for research leadership in precision medicine, 
-                agriculture, and environmental biotechnology.
-              </p>
+            <h2 className="card-title" style={{ fontSize: '2rem' }}>Master's Program in Microbiome Studies</h2>
+            <p className="card-body mb-lg" style={{ marginTop: '12px' }}>
+              Developed in partnership with the <strong>Noorul Islam Centre for Higher Education (NICHE)</strong>, 
+              this pioneer curriculum offers a multidisciplinary postgraduate degree bridging metagenomics, computational biology, 
+              clinical microbiome applications, and biostatistics. It prepares students for research leadership in precision medicine, 
+              agriculture, and environmental biotechnology.
+            </p>
+            <div>
               <Link href="/contact?intent=academic_intake" className="btn-solid">
-                Inquire About Academic Collaboration
+                Inquire About Academic Collaboration <i className="fas fa-arrow-right"></i>
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </main>
+    </Layout>
   );
 }

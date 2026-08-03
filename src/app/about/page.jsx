@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import Layout from '@layout/Layout';
+import "@styles/main.css";
 
 export default function AboutPage() {
   const focusAreas = [
@@ -22,54 +24,51 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="page-wrapper">
-      <section className="page-hero">
-        <div className="container">
-          <span className="badge-tag">Non-Profit Research Core</span>
+    <Layout title="About GenAI Research Labs" description="An interdisciplinary research entity driving computational innovation and open-access genomics.">
+      <main className="container py-xl">
+        {/* ─── Hero Section ─── */}
+        <header className="hero mb-lg">
+          <span className="badge mb-md">Non-Profit Research Core</span>
           <h1 className="hero-title">About GenAI Research Labs</h1>
-          <p className="hero-subtitle">
+          <p className="hero-tagline">
             An interdisciplinary research entity driving computational innovation and open-access genomics.
           </p>
-        </div>
-      </section>
+        </header>
 
-      {/* ─── NARRATIVE SECTION ─── */}
-      <section className="section-container">
-        <div className="container">
-          <div className="card">
-            <h2>Governance & Foundation Context</h2>
-            <p className="lead-text">
-              GenAI Research Labs operates as a specialized research entity supported by the 
-              <strong> Sivasakthi Science Foundation (SSF)</strong>.
+        {/* ─── Narrative Section ─── */}
+        <section className="section-stack mb-xl">
+          <div className="card p-xl">
+            <h2 className="card-title">Governance & Foundation Context</h2>
+            <p className="card-body">
+              GenAI Research Labs operates as a specialized research entity supported by the&nbsp;
+              <strong>Sivasakthi Science Foundation (SSF)</strong>.
             </p>
-            <p className="body-text">
+            <p className="card-body" style={{ marginTop: '16px' }}>
               By unifying open-source software engineering, public database hosting, and university-level research mentorship, 
               we foster an ecosystem where computational innovations translate directly into educational and scientific outcomes.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ─── CORE FOCUS AREAS ─── */}
-      <section className="section-container bg-light">
-        <div className="container">
-          <div className="section-header text-center">
+        {/* ─── Core Focus Areas ─── */}
+        <section className="section-stack">
+          <div className="text-center mb-lg">
             <h2>Core Operational Focus Areas</h2>
-            <p className="section-subtitle">Our commitments to scientific rigor and open access</p>
+            <p className="text-muted">Our commitments to scientific rigor and open access</p>
           </div>
-          <div className="grid grid-cols-3 gap-md">
+          <div className="grid-3">
             {focusAreas.map((item, idx) => (
-              <div key={idx} className="card text-center">
-                <div className="icon-circle">
+              <div key={idx} className="card p-xl text-center">
+                <div className="icon-box mx-auto">
                   <i className={item.icon}></i>
                 </div>
-                <h3>{item.title}</h3>
-                <p>{item.desc}</p>
+                <h3 className="card-title">{item.title}</h3>
+                <p className="card-body">{item.desc}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </main>
+    </Layout>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Layout from '@layout/Layout';
 import "@styles/main.css";
 
 export default function SoftwarePage() {
@@ -28,47 +29,56 @@ export default function SoftwarePage() {
   ];
 
   return (
-    <div className="page-wrapper">
-      <section className="page-hero">
-        <div className="container">
-          <span className="badge-tag">Open Source Bio-Pipelines</span>
+    <Layout 
+      title="Software Platforms & Pipelines | GenAI Research Labs" 
+      description="Open-access computational platforms engineered for reproducible, high-throughput multi-omics interpretation."
+    >
+      <main className="container py-xl">
+        {/* ─── HERO SECTION ─── */}
+        <header className="hero mb-lg">
+          <span className="badge mb-md">Open Source Bio-Pipelines</span>
           <h1 className="hero-title">Software Platforms & Pipelines</h1>
-          <p className="hero-subtitle">
+          <p className="hero-tagline">
             Open-access computational platforms engineered for reproducible, high-throughput multi-omics interpretation.
           </p>
-        </div>
-      </section>
+        </header>
 
-      <section className="section-container">
-        <div className="container">
-          <div className="grid grid-cols-1 gap-lg">
+        {/* ─── PLATFORMS STACK ─── */}
+        <section className="section-stack">
+          <div className="grid-1 gap-lg">
             {platforms.map((item, idx) => (
-              <div key={idx} className="card">
-                <div className="card-header-flex">
-                  <h2>{item.name}</h2>
-                  <span className="badge-accent">{item.badge}</span>
+              <div key={idx} className="card p-xl">
+                <div className="flex flex-wrap justify-content-between align-items-center mb-md">
+                  <h2 className="card-title" style={{ fontSize: '1.75rem', margin: 0 }}>{item.name}</h2>
+                  <span className="badge">{item.badge}</span>
                 </div>
-                <p className="platform-desc">{item.desc}</p>
-                <div className="features-block">
-                  <h4>Key Capabilities:</h4>
-                  <ul>
+                
+                <p className="card-body mb-lg">{item.desc}</p>
+                
+                <div className="mb-lg">
+                  <h4 style={{ color: 'var(--text-heading)', fontSize: '0.95rem', marginBottom: '12px', textTransform: 'uppercase' }}>
+                    Key Capabilities:
+                  </h4>
+                  <ul className="card-list">
                     {item.features.map((feat, fIdx) => (
                       <li key={fIdx}>
-                        <i className="fas fa-check-circle text-cyan"></i> {feat}
+                        <i className="fas fa-check-circle" style={{ color: 'var(--brand-accent)' }}></i> 
+                        <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="card-actions">
+
+                <div>
                   <Link href="/contact?intent=software_demo" className="btn-solid">
-                    Request Pipeline Access
+                    Request Pipeline Access <i className="fas fa-arrow-right"></i>
                   </Link>
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      </section>
-    </div>
+        </section>
+      </main>
+    </Layout>
   );
 }

@@ -34,7 +34,7 @@ export default function FAQPage() {
   ];
 
   return (
-    <main className="container">
+    <Layout title="FAQ" description="Frequently Asked Questions">
       
       <header className="hero-identity-group">
         <h1 className="hero-main-title">Frequently Asked Questions</h1>
@@ -57,7 +57,7 @@ export default function FAQPage() {
         ))}
       </div>
 
-    </main>
+    </Layout>
   );
 
 }
