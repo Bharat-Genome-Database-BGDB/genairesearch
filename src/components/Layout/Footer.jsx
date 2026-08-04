@@ -51,31 +51,26 @@ const Footer = () => {
 
         {/* Column 1: Core Branding Block */}
         <div className="footer-brand">
-          <strong className="footer-brand-title">GenAI Research Labs</strong>
+          <div>
+            <strong className="footer-brand-title">GenAI Research Labs</strong>
+            <br />
+            <span className="footer-subtitle">Advancing the frontier of biology through artificial intelligence, transparency, and collaboration.</span>
+          </div>
           <address className="footer-address">
-            Kowdiar, Thiruvananthapuram,<br />
+            Kowdiar, Thiruvananthapuram, 
             Kerala, India
           </address>
           <p className="footer-copyright">
-            &copy; {currentYear}. Advancing Research, Training & Education.
+            © 2026 GenAI Research Labs • Sivasakthi Science Foundation
           </p>
         </div>
 
-        {/* Column 3: Engagement & Utilities */}
+        {/* Column 2: Engagement & Utilities */}
         <div className="footer-links">
           <h4>Engage</h4>
           <Link href="/faq">Frequently Asked Questions</Link>
           <Link href="/privacy">Privacy & Terms</Link>
         </div>
-
-        {/* Dynamic Column 4: Template Access Layer for RBAC states */}
-        {!loading && ["admin", "superadmin", "member"].includes(userRole) && (
-          <div className="footer-links member-gate-links">
-            <h4>Member Area</h4>
-            <Link href="/dashboard">Researcher Dashboard</Link>
-            <Link href="/internships">Internship Portal</Link>
-          </div>
-        )}
 
       </div>
     </footer>

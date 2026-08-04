@@ -38,6 +38,14 @@
   margin: 0;
 }
 
+.footer-subtitle {
+  color: var(--footer-text);
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.6;
+  opacity: 0.85;
+}
+
 .footer-address {
   color: var(--footer-text);
   font-size: 14px;
