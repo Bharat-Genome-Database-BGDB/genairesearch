@@ -91,7 +91,6 @@ const Header = () => {
               </div>
               <p className="brand-tagline">AI + Genomics Research Core</p>
             </div>
-            <span className="test-badge">Test</span>
           </Link>
 
           <button
