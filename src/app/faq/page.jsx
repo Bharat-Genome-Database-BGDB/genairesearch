@@ -1,5 +1,6 @@
 'use client';
 
+import Layout from '@layout/Layout';
 import { useState } from "react";
 import "@styles/main.css";
 
@@ -35,28 +36,31 @@ export default function FAQPage() {
 
   return (
     <Layout title="FAQ" description="Frequently Asked Questions">
-      
-      <header className="hero-identity-group">
-        <h1 className="hero-main-title">Frequently Asked Questions</h1>
-        <p className="hero-sub-tagline">
-          Common inquiries regarding computational access, research partnerships, open-access databases, and academic fellowships.
-        </p>
-      </header>
+      <main className="container py-xl">
 
-      <div className="faq-list">
-        {faqs.map((faq, idx) => (
-          <article key={idx} className="card">
-            <h3 className="faq-question">
-              <i className="fas fa-question-circle"></i>
-              {faq.q}
-            </h3>
-            <div className="faq-answer">
-              <p className="body-text">{faq.a}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+        <header className="hero mb-lg">
+          <span className="badge mb-md">FAQ</span>
 
+          <h1 className="hero-title">Frequently Asked Questions</h1>
+          <p className="hero-tagline">
+            Common inquiries regarding computational access, research partnerships, open-access databases, and academic fellowships.
+          </p>
+        </header>
+
+        <section className="section-stack">
+          {faqs.map((faq, idx) => (
+            <article key={idx} className="card faq-card">
+              <h3 className="faq-question">
+                <i className="fas fa-question-circle"></i>
+                {faq.q}
+              </h3>
+              <div className="faq-answer">
+                <p className="body-text">{faq.a}</p>
+              </div>
+            </article>
+          ))}
+        </section>
+      </main>
     </Layout>
   );
 

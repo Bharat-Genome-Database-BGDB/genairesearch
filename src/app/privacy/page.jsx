@@ -6,7 +6,7 @@ import "@styles/main.css";
 export default function PrivacyPage() {
   return (
     <Layout 
-      title="Data Privacy & Computational Terms | GenAI Research Labs" 
+      title="Privacy & Terms" 
       description="Review our model governance standards and institutional multi-omics data protocols before interfacing with our research engines."
     >
       <main className="container py-xl">
