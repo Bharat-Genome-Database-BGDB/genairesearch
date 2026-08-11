@@ -44,14 +44,22 @@ const Header = () => {
         <div className="top-bar-container">
           <div className="top-bar-left">
             <nav className="top-bar-ecosystem">
-              {SSF_ECOSYSTEM.map((site, index) => (
-                <div key={site.name} className="nav-wrapper-item">
-                  <a href={site.url} target="_blank" rel="noopener noreferrer" className="nav-item-link">
-                    {site.name}
-                  </a>
-                  {index < SSF_ECOSYSTEM.length - 1 && <span className="separator">|</span>}
-                </div>
-              ))}
+              {SSF_ECOSYSTEM.map((site, index) => {
+                const isActiveSite = site.name === "GenAI";
+                return (
+                  <div key={site.name} className="nav-wrapper-item">
+                    <a 
+                      href={site.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className={`nav-item-link ${isActiveSite ? 'active' : ''}`}
+                    >
+                      {site.name}
+                    </a>
+                    {index < SSF_ECOSYSTEM.length - 1 && <span className="separator">|</span>}
+                  </div>
+                );
+              })}
             </nav>
           </div>
           <div className="top-bar-socials">
@@ -77,9 +85,13 @@ const Header = () => {
           <Link href="/" className="header__brand">
             <img src="/images/global/Logo.png" alt="GenAI Research Labs Logo" className="brand-logo" />
             <div className="brand-text">
-              <h1 className="brand-title">GenAI Research Labs</h1>
+              <div className="brand-title-row">
+                <h1 className="brand-title">GenAI Research Labs</h1>
+                
+              </div>
               <p className="brand-tagline">AI + Genomics Research Core</p>
             </div>
+            <span className="test-badge">Test</span>
           </Link>
 
           <button
